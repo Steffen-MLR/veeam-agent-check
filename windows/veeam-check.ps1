@@ -20,7 +20,7 @@ $logfile = $logfiles | Sort-Object LastAccessTime -Descending | Select-Object -F
 
 # Parse the Logfile and Extract the expected information
 $line = (Select-String -Path $logfile -Pattern 'Job session .* has been completed' | Select-Object -Last 1).Line
-$time = ($line | Select-String -Pattern "\[\d+.\d+.\d+ \d+:\d+:\d+\]").Matches[0].Value.trimstart("[").trimend("]")
+$time = ($line | Select-String -Pattern '\[\d+\.\d+\.\d+ \d+:\d+:\d+(?:\.\d+)?\]').Matches[0].Value.TrimStart('[').TrimEnd(']')
 $status = ($line | Select-String -Pattern "status: '[a-zA-Z]*'").Matches[0].Value.Split()[1].trim("'")
 
 # Map to checkmk/nagios states
